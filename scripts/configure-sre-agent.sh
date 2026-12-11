@@ -94,18 +94,19 @@ fail() {
 subscription_id="$(az account show --query id -o tsv)"
 arm_base="https://management.azure.com/subscriptions/$subscription_id/resourceGroups/$resource_group/providers/Microsoft.App/agents/$agent_name"
 
-# Sends the JSON body on stdin to the data plane with a fresh token. Call it
-# with a here-string, not a pipe, so that last_status and last_body reach the
-# caller.
+# Sends the JSON body in $2 to the data plane with a fresh token. curl reads
+# the token header and the body from pipes, so neither one shows up in the
+# process list or in a temporary file.
 data_plane_put() {
-  local path="$1" token out
+  local path="$1" body="$2" token out
   if ! token="$(az account get-access-token --resource https://azuresre.dev --query accessToken -o tsv 2>&1)"; then
     last_status="000"
     last_body="Could not get a data-plane token: $token"
     return 1
   fi
   if ! out="$(curl -sS -m 60 -w '\n%{http_code}' -X PUT "$endpoint$path" \
-    -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data @- 2>&1)"; then
+    -H @<(printf 'Authorization: Bearer %s' "$token") -H 'Content-Type: application/json' \
+    --data @<(printf '%s' "$body") 2>&1)"; then
     last_status="000"
     last_body="$out"
     return 1
@@ -142,7 +143,7 @@ body="$(jq -n --arg instructions "$instructions" '{
       agentType: "Autonomous"
     }
   }')"
-if data_plane_put "/api/v2/extendedAgent/agents/incident-reporter" <<<"$body"; then
+if data_plane_put "/api/v2/extendedAgent/agents/incident-reporter" "$body"; then
   subagent_ok=true
   ok 2
 else
@@ -171,7 +172,7 @@ for attempt in 1 2 3 4; do
         isEnabled: $enabled
       }
     }')"
-  if data_plane_put "/api/v2/extendedAgent/incidentFilters/demo-store-exceptions" <<<"$body"; then
+  if data_plane_put "/api/v2/extendedAgent/incidentFilters/demo-store-exceptions" "$body"; then
     plan_ok=true
     break
   fi
@@ -197,14 +198,14 @@ elif [[ -z "${SRE_AGENT_GITHUB_PAT:-}" ]]; then
   skipped+=("steps 4 and 5 (SRE_AGENT_GITHUB_PAT is not set)")
 else
   body="$(jq -n '{AuthType: "Pat", Pat: env.SRE_AGENT_GITHUB_PAT}')"
-  if data_plane_put "/api/v2/github/domains/github_com" <<<"$body"; then
+  if data_plane_put "/api/v2/github/domains/github_com" "$body"; then
     ok 4
   else
     fail 4
   fi
   body="$(jq -n --arg name "$repo_name" --arg url "https://github.com/$repository" \
     '{name: $name, type: "CodeRepo", properties: {url: $url, type: "GitHub"}}')"
-  if data_plane_put "/api/v2/repos/$repo_name" <<<"$body"; then
+  if data_plane_put "/api/v2/repos/$repo_name" "$body"; then
     ok 5
   else
     fail 5

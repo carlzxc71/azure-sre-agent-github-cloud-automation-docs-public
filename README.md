@@ -74,6 +74,8 @@ The Azure SRE Agent bills 4 Azure Agent Units per hour from the moment it exists
 
 Every automation run spends AI credits from the account of the person who created the automation. The limits in each automation file cap the spend per run and per day. In a private repository, CI runs and Copilot agent sessions also use GitHub Actions minutes. As I understand it, GitHub bills both the AI credits and the Actions minutes to the person who created the automation.
 
+The web app is public. Anyone who has its URL can send a search that matches no store, which fires the alert and starts an SRE Agent run and the three automations at your cost. The URL has a random suffix, and the credit limits cap what one day can cost. Do not share the URL, and tear the demo down when you finish.
+
 The App Service plan and the Log Analytics workspace also create charges while they exist. To remove everything, run the command below, and read the [tear down section](docs/deploy.md#tear-down) of the deploy guide.
 
 ```bash
@@ -82,7 +84,7 @@ terraform -chdir=infra destroy
 
 ## Things to know
 
-The SRE Agent resource and its configuration APIs are in preview and may change. The full flow last worked end to end on 2026-12-09, in the private repository this one was copied from. This public copy removes an alert webhook that the run did not depend on, and nobody has deployed the copy in this exact form. If `scripts/configure-sre-agent.sh` fails, configure the agent by hand with [docs/sre-agent.md](docs/sre-agent.md#configure-the-agent-in-the-portal).
+The SRE Agent resource and its configuration APIs are in preview and may change. The full flow last worked end to end on 2026-12-09. The repository has changed since that run, and nobody has deployed it in its current form. If `scripts/configure-sre-agent.sh` fails, configure the agent by hand with [docs/sre-agent.md](docs/sre-agent.md#configure-the-agent-in-the-portal).
 
 The flow stops at a pull request. No agent merges. You review the change and merge it yourself. Merging does not deploy anything. This repository has no deploy workflow, so the Azure app keeps returning HTTP 500 for a search with no match until you run `git pull` and `scripts/deploy.sh --code-only`.
 

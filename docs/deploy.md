@@ -93,7 +93,7 @@ scripts/configure-sre-agent.sh
 
 The script prints `ok` for each of five steps. If a step fails, follow the section of the same name in [sre-agent.md](sre-agent.md#configure-the-agent-in-the-portal).
 
-The SRE Agent resource and its configuration APIs are in preview and may change. The full flow last worked end to end on 2026-12-09, in the private repository this one was copied from. This public copy removes an alert webhook that the run did not depend on, and nobody has deployed the copy in this exact form.
+The SRE Agent resource and its configuration APIs are in preview and may change. The full flow last worked end to end on 2026-12-09. The repository has changed since that run, and nobody has deployed it in its current form.
 
 ## Create the labels
 

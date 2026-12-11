@@ -4,7 +4,7 @@ Terraform creates the Azure SRE Agent resource, its identities and its role assi
 
 The Azure SRE Agent bills 4 Azure Agent Units per hour from the moment it exists until you delete it, whether or not it handles an incident. Delete it when you finish.
 
-The SRE Agent resource and its configuration APIs are in preview and may change. The full flow last worked end to end on 2026-12-09, in the private repository this one was copied from. This public copy removes an alert webhook that the run did not depend on, and nobody has deployed the copy in this exact form. If the script fails, configure the agent by hand with the steps at the end of this page.
+The SRE Agent resource and its configuration APIs are in preview and may change. The full flow last worked end to end on 2026-12-09. The repository has changed since that run, and nobody has deployed it in its current form. If the script fails, configure the agent by hand with the steps at the end of this page.
 
 ## The agent resource
 
