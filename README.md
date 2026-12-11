@@ -2,13 +2,26 @@
 
 This repository goes with the YouTube video "Azure SRE Agent + GitHub Cloud Automations = Self-Healing Apps?". A small store app throws an exception in Azure, the Azure SRE Agent opens a GitHub issue, and three Copilot automations reproduce, fix and validate the bug. A human reviews and merges the fix.
 
+## Set it up with a coding agent
+
+You do not have to read the guides yourself. Make a private copy of this repository, clone it, open it in a coding agent such as Claude Code, GitHub Copilot or Codex, and give the agent this prompt.
+
+```text
+Read AGENTS.md and docs/deploy.md, then guide me through setting up this demo one step at a time.
+```
+
+[AGENTS.md](AGENTS.md) tells the agent to follow the deploy guide in order and to warn you about the cost before it creates anything in Azure. You still do three things yourself: sign in to Azure, create the GitHub token, and create the three automations in GitHub.
+
 ## What the video promised and where to find it
 
 | Item | Where |
 |---|---|
 | Managed identity roles and why each is needed | [docs/sre-agent.md](docs/sre-agent.md#managed-identity-roles) |
 | SRE Agent configuration | [Incident trigger](docs/sre-agent.md#incident-trigger), [custom agent instructions](docs/sre-agent.md#custom-agent-instructions), [tool allow list](docs/sre-agent.md#tool-allow-list) |
-| The three automation prompts | [automations/](automations/) and [docs/automations.md](docs/automations.md) |
+| The three automation prompts | [automations/reproducer.md](automations/reproducer.md), [automations/fixer.md](automations/fixer.md) and [automations/validator.md](automations/validator.md) |
+| How to create the automations | [docs/automations.md](docs/automations.md) |
+
+Each file in `automations/` holds the settings for one automation and the prompt to paste into GitHub.
 
 ## The flow
 
@@ -35,14 +48,15 @@ scripts/trigger-bug.sh
 
 ## What is in this repository
 
-| Folder | What it holds |
+| Path | What it holds |
 |---|---|
 | `src/` | The Express store app, with the planted bug. |
 | `tests/` | Vitest tests. |
 | `infra/` | Terraform for the app, the monitoring and the SRE Agent, and `infra/sre-agent/response-plan.md`. |
 | `scripts/` | The deploy, configure, trigger and record scripts. |
 | `automations/` | The settings and the prompt for each automation. |
-| `.github/` | CI, the Copilot setup steps, the Copilot instructions and the `verify` skill that the Validator follows. |
+| `AGENTS.md` | Instructions for coding agents: how to guide you through the setup, and the layout and commands that the automations rely on. |
+| `.github/` | CI and the Copilot setup steps. |
 | `docs/` | The three guides and the intended filter behavior. |
 
 ## Before you start
@@ -112,11 +126,11 @@ You must know what can break in your app, because the agents work from the alert
 | [infra/sre-agent/response-plan.md](infra/sre-agent/response-plan.md) | The app name, the investigation steps and the repository. |
 | [automations/reproducer.md](automations/reproducer.md) | `npm run dev`, the record command and the test layout. |
 | [automations/fixer.md](automations/fixer.md) | The test and lint commands. |
-| [automations/validator.md](automations/validator.md) and [.github/skills/verify/SKILL.md](.github/skills/verify/SKILL.md) | The checks for your app. |
-| [.github/copilot-instructions.md](.github/copilot-instructions.md) | Your layout and commands. |
+| [automations/validator.md](automations/validator.md) | The checks for your app. |
+| [AGENTS.md](AGENTS.md) | Your layout and commands. |
 | [.github/workflows/copilot-setup-steps.yml](.github/workflows/copilot-setup-steps.yml) | What the agents need installed. |
 
-The automation prompts and the Copilot instructions name parts of this demo: `npm run dev`, `npm run record`, `npm test`, `npm run lint`, `tests/filter.test.ts` and the scenario names. Replace them with the equivalents in your app.
+The automation prompts and `AGENTS.md` name parts of this demo: `npm run dev`, `npm run record`, `npm test`, `npm run lint`, `tests/filter.test.ts` and the scenario names. Replace them with the equivalents in your app.
 
 ## License
 

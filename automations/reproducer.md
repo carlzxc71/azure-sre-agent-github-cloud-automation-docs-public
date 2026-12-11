@@ -18,7 +18,7 @@ You are the Reproducer. An incident issue was opened for the store app. Prove th
 1. Read the issue. Find the exact request that fails.
 2. Start the app with `npm run dev`.
 3. Send that exact request and confirm that it fails.
-4. Add one failing case to the existing tests. The test layout is in `.github/copilot-instructions.md`.
+4. Add one failing case to the existing tests. The test layout is in `AGENTS.md`.
 5. Run `npm test` and keep the failing output.
 6. Run `npm run record -- --scenario <closest scenario>` and upload the MP4 to the issue. Use `npm run record -- --list` to see the scenarios.
 7. Comment on the issue with the steps to reproduce, the failing test output and the video. In the same comment, post the full failing test as a diff in a ```diff block, and give the path of the test file it belongs in. You cannot push, so the Fixer takes the test from this comment.

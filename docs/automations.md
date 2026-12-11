@@ -55,8 +55,8 @@ The Fixer's trigger is the issue label `bug-reproduced`, which does not fire aga
 
 ## Why the Validator runs the tests itself
 
-CI on pull requests from the Copilot agent waits for approval. The Validator's prompt therefore tells it to run `npm test`, lint and typecheck itself. It follows [.github/skills/verify/SKILL.md](../.github/skills/verify/SKILL.md).
+CI on pull requests from the Copilot agent waits for approval. The Validator's prompt therefore tells it to run `npm test`, lint and typecheck itself. The prompt in [validator.md](../automations/validator.md) lists every check.
 
 ## Copilot setup steps
 
-The workflow [.github/workflows/copilot-setup-steps.yml](../.github/workflows/copilot-setup-steps.yml) installs the Node dependencies, Playwright Chromium and ffmpeg, so the Reproducer and the Validator can record video. The file [.github/copilot-instructions.md](../.github/copilot-instructions.md) tells the agents the layout and the commands of the repository.
+The workflow [.github/workflows/copilot-setup-steps.yml](../.github/workflows/copilot-setup-steps.yml) installs the Node dependencies, Playwright Chromium and ffmpeg, so the Reproducer and the Validator can record video. The file [AGENTS.md](../AGENTS.md) tells the agents the layout and the commands of the repository.
