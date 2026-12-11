@@ -1,0 +1,6 @@
+# Copy this file to terraform.tfvars. It is git-ignored.
+github_repository = "your-account/your-private-copy"
+
+# Toggles. scripts/deploy.sh runs Terraform, which reads them on every run.
+sre_agent_enabled            = true
+sre_agent_monthly_unit_limit = 1000
